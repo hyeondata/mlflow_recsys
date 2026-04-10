@@ -1,0 +1,17 @@
+# MLflow Projects python_env 환경 명세
+# mlflow run 시 이 파일을 기반으로 virtualenv를 생성합니다.
+# (conda.yaml 대신 pip 기반 환경 사용)
+
+python: "3.11"
+
+# 빌드 의존성
+build_dependencies:
+  - pip
+
+# 실행 의존성
+dependencies:
+  - mlflow>=2.10.0
+  - scikit-learn>=1.3.0
+  - numpy>=1.24.0
+  - pandas>=2.0.0
+  - scipy>=1.11.0

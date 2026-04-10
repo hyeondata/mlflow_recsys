@@ -1,0 +1,26 @@
+name: recsys_matrix_factorization
+
+# pip 환경 명세 파일 (conda 대신 python_env 사용)
+python_env: python_env.yaml
+
+entry_points:
+  # 기본 진입점: 파라미터를 CLI로 전달받아 훈련
+  main:
+    parameters:
+      n_factors:
+        type: int
+        default: 10
+      learning_rate:
+        type: float
+        default: 0.01
+      n_epochs:
+        type: int
+        default: 50
+      reg_lambda:
+        type: float
+        default: 0.1
+    command: "python train.py --n-factors {n_factors} --learning-rate {learning_rate} --n-epochs {n_epochs} --reg-lambda {reg_lambda}"
+
+  # 빠른 테스트용 진입점 (파라미터 없음)
+  test_run:
+    command: "python train.py --n-factors 5 --n-epochs 10"
