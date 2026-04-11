@@ -4,3 +4,13 @@ pandas>=2.0.0
 numpy>=1.24.0
 scipy>=1.11.0
 matplotlib>=3.7.0
+
+# PyTorch (분기 A: step_12, step_08 섹션 6)
+# 설치: pip install torch torchvision
+torch>=2.0.0
+torchvision>=0.15.0
+
+# HuggingFace (분기: step_13, step_08 섹션 7)
+# 설치: pip install transformers tokenizers
+transformers>=4.35.0
+tokenizers>=0.15.0
