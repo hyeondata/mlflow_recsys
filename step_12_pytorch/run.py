@@ -6,11 +6,14 @@ PyTorch 모델을 MLflow로 추적하고 저장하는 방법을 배웁니다.
 배울 것:
 - mlflow.pytorch.log_model(model, name)        : PyTorch 모델 저장
 - mlflow.pytorch.load_model(uri)               : URI로 모델 로드
-- mlflow.pytorch.autolog()                     : PyTorch Lightning 자동 로깅
 - mlflow.log_metric("loss", v, step=epoch)     : epoch별 loss 곡선 기록
-- serialization_format="pt2"                   : pickle 대신 안전한 저장 형식
-- torch.save / mlflow artifact로 체크포인트 저장
+- SERIALIZATION_FORMAT_PICKLE                  : 기본 저장 형식 (pickle 기반)
+- SERIALIZATION_FORMAT_CLOUDPICKLE             : 람다/내부 클래스 지원
+- "pt2" (TorchScript)                          : 안전하지만 동적 그래프 제한
 - sklearn vs PyTorch 동일 experiment에서 비교
+
+참고: mlflow.pytorch.autolog()는 PyTorch Lightning 전용입니다.
+      일반 PyTorch 루프에는 mlflow.log_metric(step=epoch)을 직접 사용하세요.
 
 분기(Branch) 전략:
   ┌─ torch 설치됨  → PyTorch NCF 모델 + mlflow.pytorch
@@ -161,7 +164,9 @@ if HAS_TORCH:
                       f"train_rmse={train_rmse:.4f}  val_rmse={val_rmse:.4f}")
 
         # ── mlflow.pytorch.log_model() ─────────────────────────────────────
-        # serialization_format="pt2": pickle 대신 TorchScript-safe 형식
+        # SERIALIZATION_FORMAT_PICKLE: 기본값, 동적 모델 저장 가능
+        # 더 안전한 대안: serialization_format="pt2" (TorchScript 기반)
+        #   → 단, nn.Module 내 Python 동적 로직(if/for) 제한이 있음
         mlflow.pytorch.log_model(
             pytorch_model=model,
             name="model",

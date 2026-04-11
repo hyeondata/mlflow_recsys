@@ -308,15 +308,9 @@ if HAS_HF and HAS_TORCH:
                     })
             return pd.DataFrame(results)
 
-    # 아이템 임베딩 사전 계산
+    # 아이템 임베딩 사전 계산 (분기 A에서 계산한 item_embeddings_norm 재사용)
     with tempfile.TemporaryDirectory() as tmpdir:
-        # 아이템 임베딩 계산 (분기 A에서 만든 loaded_pipe 재사용)
-        embeddings = np.array([
-            np.array(loaded_pipe(desc)[0])[0] / (
-                np.linalg.norm(np.array(loaded_pipe(desc)[0])[0]) + 1e-8
-            )
-            for desc in ITEM_DESCRIPTIONS
-        ])
+        embeddings = item_embeddings_norm  # 분기 A와 동일 조건이므로 재사용
 
         emb_path   = os.path.join(tmpdir, "item_embeddings.npy")
         items_path = os.path.join(tmpdir, "item_texts.json")
@@ -395,7 +389,7 @@ if not (HAS_HF and HAS_TORCH):
                 print(f"    {rank}. [{scores[idx]:.3f}] {ITEM_DESCRIPTIONS[idx]}")
 
     print("  transformers가 설치되면 분기 A/B에서 딥러닝 임베딩을 사용할 수 있습니다.")
-    print("  분기 C 완료]")
+    print("  [분기 C 완료]")
 
 print("\n완료! 분기별 실행 결과를 MLflow UI에서 experiment로 비교해 보세요.")
 print("  mlflow ui --port 5000 --backend-store-uri ../mlruns")
